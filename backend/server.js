@@ -10,8 +10,14 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 
+// Logging middleware
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.path}`);
+  next();
+});
+
 // MongoDB Connection
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/wardrobe-plug';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://TheWardrobePlug:thewardrobeplug@thewardrobeplugcluster.vtaoa0n.mongodb.net/wardrobe-plug?appName=TheWardrobePlugCluster';
 
 mongoose.connect(MONGODB_URI)
   .then(() => console.log('✅ Connected to Wardrobe Plug DB'))
@@ -70,15 +76,17 @@ const ChatMessage = mongoose.model('ChatMessage', ChatMessageSchema);
 
 // Auth
 app.post('/api/auth/register', async (req, res) => {
+  console.log('🚀 Register request body:', req.body); // <-- log incoming data
   try {
     const user = new User(req.body);
     await user.save();
+    console.log('✅ Saved user to DB:', user); // <-- confirm save
     res.status(201).json(user);
   } catch (err) { 
+    console.error('❌ Error saving user:', err.message);
     res.status(400).json({ error: err.message }); 
   }
 });
-
 app.post('/api/auth/login', async (req, res) => {
   try {
     const { email, password } = req.body;

@@ -2,12 +2,16 @@
 import { User, ClothingItem, SwapRequest, ChatMessage, Gender } from '../types';
 
 // In a real environment, this might be 'https://your-app.com/api' or similar.
-const API_BASE = '/api'; 
+const API_BASE = 'https://the-wardrobe-plug-v3.vercel.app/api';
 
 const handleResponse = async (res: Response) => {
   if (!res.ok) {
-    const err = await res.json();
-    throw new Error(err.error || 'Request failed');
+    try {
+      const err = await res.json();
+      throw new Error(err.error || `Request failed with status ${res.status}`);
+    } catch (e) {
+      throw new Error(`Request failed with status ${res.status}`);
+    }
   }
   return res.json();
 };
