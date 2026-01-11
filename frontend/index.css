@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased bg-[#fafafa] text-[#1a1a1a];
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-brand {
+  font-family: 'Island Moments', cursive;
+}
+
+/* Custom Theme Utilities */
+.bg-brand { background-color: #85C83E; }
+.text-brand { color: #85C83E; }
+.border-brand { border-color: #85C83E; }
+.ring-brand { --tw-ring-color: #85C83E; }
+
+/* Hide scrollbars but keep functionality */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tinder-card-shadow {
+  box-shadow: 0 20px 25px -5px rgba(133, 200, 62, 0.1), 0 10px 10px -5px rgba(133, 200, 62, 0.04);
+}
+
+/* Masonry helper */
+.break-inside-avoid {
+  break-inside: avoid;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}

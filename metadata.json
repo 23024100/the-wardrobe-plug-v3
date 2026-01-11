@@ -1,0 +1,8 @@
+{
+  "name": "The Wardrobe Plug",
+  "description": "An AI-powered fashion stylist and digital wardrobe manager that helps you organize your closet and discover new outfits using Gemini AI.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
