@@ -1,8 +1,8 @@
 
 import { User, ClothingItem, SwapRequest, ChatMessage, Gender } from '../types';
 
-// Update this to your local server URL
-const API_BASE = 'http://localhost:3001/api'; 
+// Use environment variable for API base URL
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:3001/api'; 
 
 const handleResponse = async (res: Response) => {
   if (!res.ok) {

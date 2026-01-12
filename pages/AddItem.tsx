@@ -3,16 +3,17 @@ import React, { useState } from 'react';
 import { Camera, Upload, Loader2, ArrowLeft, Check, Globe, Lock } from 'lucide-react';
 import { Button } from '../components/Button';
 import { analyzeClothingImage } from '../services/geminiService';
-import { ClothingItem, Category, Condition, Gender } from '../types';
+import { ClothingItem, Category, Condition, Gender, User } from '../types';
 import { CATEGORIES, CONDITIONS } from '../constants';
-import { db } from '../services/dbService';
+import { api } from '../services/apiService';
 
 interface AddItemProps {
+  user: User;
   onBack: () => void;
   onAdded: (item: ClothingItem) => void;
 }
 
-export const AddItem: React.FC<AddItemProps> = ({ onBack, onAdded }) => {
+export const AddItem: React.FC<AddItemProps> = ({ user, onBack, onAdded }) => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [success, setSuccess] = useState(false);
   const [formData, setFormData] = useState({
@@ -45,19 +46,21 @@ export const AddItem: React.FC<AddItemProps> = ({ onBack, onAdded }) => {
     reader.readAsDataURL(file);
   };
 
-  const handleSave = () => {
-    const user = db.getCurrentUser();
-    if (!user) return;
-    
-    onAdded({
-      id: Date.now().toString(),
-      ...formData,
-      userId: user.id,
-      tags: [],
-      color: 'Standard'
-    });
-    setSuccess(true);
-    setTimeout(onBack, 1500);
+  const handleSave = async () => {
+    try {
+      const newItem = await api.addItem({
+        ...formData,
+        userId: user.id || (user as any)._id,
+        tags: [],
+        color: 'Standard'
+      });
+      onAdded(newItem);
+      setSuccess(true);
+      setTimeout(onBack, 1500);
+    } catch (err: any) {
+      console.error('Error adding item:', err);
+      alert('Failed to add item: ' + err.message);
+    }
   };
 
   return (
